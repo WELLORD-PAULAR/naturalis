@@ -1,0 +1,47 @@
+<div class="container py-5" role="main">
+	<header class="text-center mb-4">
+		<h1 class="display-5 fw-bold">Liberitas</h1>
+		<p class="lead">Track evacuation centers, incident reports, and relief distributions.</p>
+	</header>
+
+	<main>
+		<section class="row g-4" aria-label="Primary features">
+			<div class="col-12 col-md-4">
+				<a class="card h-100 text-decoration-none text-dark" routerLink="/evacuation-centers" aria-labelledby="ec-title">
+					<div class="card-body text-center">
+						<div class="fs-1" aria-hidden="true">🏚️</div>
+						<h5 id="ec-title" class="card-title mt-2">Evacuation Centers</h5>
+						<p class="card-text">View centers, capacities, and current occupancy.</p>
+					</div>
+				</a>
+			</div>
+
+			<div class="col-12 col-md-4">
+				<a class="card h-100 text-decoration-none text-dark" routerLink="/incident-reports" aria-labelledby="ir-title">
+					<div class="card-body text-center">
+						<div class="fs-1" aria-hidden="true">🚨</div>
+						<h5 id="ir-title" class="card-title mt-2">Incident Reports</h5>
+						<p class="card-text">Log and review incidents in affected areas.</p>
+					</div>
+				</a>
+			</div>
+
+			<div class="col-12 col-md-4">
+				<a class="card h-100 text-decoration-none text-dark" routerLink="/relief-distributions" aria-labelledby="rd-title">
+					<div class="card-body text-center">
+						<div class="fs-1" aria-hidden="true">📦</div>
+						<h5 id="rd-title" class="card-title mt-2">Relief Distributions</h5>
+						<p class="card-text">Manage relief supplies and distribution points.</p>
+					</div>
+				</a>
+			</div>
+		</section>
+
+		<section class="d-flex justify-content-center gap-2 mt-4" aria-label="Quick actions">
+			<a class="btn btn-primary" routerLink="/incident-reports">Report an Incident</a>
+			<a class="btn btn-outline-secondary" routerLink="/relief-distributions">Add Distribution</a>
+		</section>
+	</main>
+
+	<footer class="text-center mt-5 text-muted small">© Liberitas — Helping communities recover.</footer>
+</div>

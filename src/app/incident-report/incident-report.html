@@ -1,0 +1,77 @@
+<div class="container mt-4">
+  <h1 class="h5 mb-4">{{ title() }}</h1>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="h5 mb-4">Register</h2>
+      <form (submit)="addReport()" class="row g-3">
+        <div class="col-12 col-md-2">
+          <label class="form-label visually-hidden" for="r-date">Date</label>
+          <input id="r-date" class="form-control" type="date" [value]="date()"
+            (input)="date.set($any($event.target).value)">
+        </div>
+        <div class="col-12 col-md-2">
+          <label class="form-label visually-hidden" for="r-location">Location</label>
+          <input id="r-location" class="form-control" type="text" [value]="location()"
+            (input)="location.set($any($event.target).value)" placeholder="Location">
+        </div>
+        <div class="col-12 col-md-2">
+          <label class="form-label visually-hidden" for="r-type">Type</label>
+          <input id="r-type" class="form-control" type="text" [value]="IncidentType()"
+            (input)="IncidentType.set($any($event.target).value)" placeholder="Incident Type">
+        </div>
+        <div class="col-12 col-md-2">
+          <label class="form-label visually-hidden" for="r-damage">Damage</label>
+          <input id="r-damage" class="form-control" type="text" [value]="damageLevel()"
+            (input)="damageLevel.set($any($event.target).value)" placeholder="Damage Level">
+        </div>
+        <div class="col-12 col-md-2">
+          <label class="form-label visually-hidden" for="r-remarks">Remarks</label>
+          <input id="r-remarks" class="form-control" type="text" [value]="remarks()"
+            (input)="remarks.set($any($event.target).value)" placeholder="Remarks">
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+          <button type="submit" class="btn btn-primary">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-4">Incident Reports</h2>
+
+        <div class="list-group">
+          <div *ngFor="let report of reports" class="list-group-item">
+            <div class="row g-2 align-items-center">
+              <div class="col-12 col-md-2">
+                <input class="form-control" type="date" [value]="report.date" #dateInput>
+              </div>
+              <div class="col-12 col-md-2">
+                <input class="form-control" type="text" [value]="report.location" #locationInput>
+              </div>
+              <div class="col-12 col-md-2">
+                <input class="form-control" type="text" [value]="report.IncidentType" #incidentTypeInput>
+              </div>
+              <div class="col-12 col-md-2">
+                <input class="form-control" type="text" [value]="report.damageLevel" #damageLevelInput>
+              </div>
+              <div class="col-12 col-md-2">
+                <input class="form-control" type="text" [value]="report.remarks" #remarksInput>
+              </div>
+              <div class="col-12 col-md-2 text-end">
+                <button type="button" class="btn btn-sm btn-outline-primary me-1"
+                  (click)="updateReport(report.id, dateInput.value, locationInput.value, incidentTypeInput.value, damageLevelInput.value, remarksInput.value)">Update</button>
+                <button type="button" class="btn btn-sm btn-outline-danger"
+                  (click)="removeReport(report.id)">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,75 @@
+<div class="container mt-4">
+  <h1 class="h5 mb-4">{{ title() }}</h1>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="h5 mb-4">Register</h2>
+      <form (submit)="addDistribution()" class="row g-3">
+        <div class="col-12 col-md-2">
+          <label class="form-label visually-hidden" for="d-date">Date</label>
+          <input id="d-date" class="form-control" type="date" [value]="date()"
+            (input)="date.set($any($event.target).value)">
+        </div>
+        <div class="col-12 col-md-3">
+          <label class="form-label visually-hidden" for="d-barangay">Barangay</label>
+          <input id="d-barangay" class="form-control" type="text" [value]="barangay()"
+            (input)="barangay.set($any($event.target).value)" placeholder="Barangay">
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label visually-hidden" for="d-families"># Families</label>
+          <input id="d-families" class="form-control" type="number" [value]="numberOfFamilies()"
+            (input)="numberOfFamilies.set($any($event.target).value)" placeholder="Number of Families">
+        </div>
+        <div class="col-12 col-md-3">
+          <label class="form-label visually-hidden" for="d-items">Items</label>
+          <input id="d-items" class="form-control" type="text" [value]="reliefItems()"
+            (input)="reliefItems.set($any($event.target).value)" placeholder="Relief Items">
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+          <label class="form-label visually-hidden" for="d-by">Distributed By</label>
+          <input id="d-by" class="form-control mb-2" type="text" [value]="distributedBy()"
+            (input)="distributedBy.set($any($event.target).value)" placeholder="Distributed By">
+          <button type="submit" class="btn btn-primary">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-4">Relief Distributions</h2>
+
+        <div class="list-group">
+          <div *ngFor="let distribution of distributions" class="list-group-item">
+            <div class="row g-2 align-items-center">
+              <div class="col-12 col-md-2">
+                <input class="form-control" type="date" [value]="distribution.date" #dateInput>
+              </div>
+              <div class="col-12 col-md-2">
+                <input class="form-control" type="text" [value]="distribution.barangay" #barangayInput>
+              </div>
+              <div class="col-6 col-md-2">
+                <input class="form-control" type="number" [value]="distribution.numberOfFamilies" #numberOfFamiliesInput>
+              </div>
+              <div class="col-12 col-md-3">
+                <input class="form-control" type="text" [value]="distribution.reliefItems" #reliefItemsInput>
+              </div>
+              <div class="col-12 col-md-1">
+                <input class="form-control" type="text" [value]="distribution.distributedBy" #distributedByInput>
+              </div>
+              <div class="col-12 col-md-2 text-end">
+                <button type="button" class="btn btn-sm btn-outline-primary me-1"
+                  (click)="updateDistribution(distribution.id, dateInput.value, barangayInput.value, numberOfFamiliesInput.valueAsNumber, reliefItemsInput.value, distributedByInput.value)">Update</button>
+                <button type="button" class="btn btn-sm btn-outline-danger"
+                  (click)="removeDistribution(distribution.id)">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

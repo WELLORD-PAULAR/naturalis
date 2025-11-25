@@ -1,0 +1,75 @@
+<div class="container mt-4">
+  <h1 class="h5 mb-4">{{ title() }}</h1>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="h5 mb-4">Register</h2>
+      <form (submit)="addCenter()" class="row g-3">
+        <div class="col-12 col-md-4">
+          <label class="form-label visually-hidden" for="c-name">Center Name</label>
+          <input id="c-name" class="form-control" type="text" [value]="centerName()"
+            (input)="centerName.set($any($event.target).value)" placeholder="Center Name">
+        </div>
+        <div class="col-12 col-md-2">
+          <label class="form-label visually-hidden" for="c-barangay">Barangay</label>
+          <input id="c-barangay" class="form-control" type="text" [value]="barangay()"
+            (input)="barangay.set($any($event.target).value)" placeholder="Barangay">
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label visually-hidden" for="c-capacity">Capacity</label>
+          <input id="c-capacity" class="form-control" type="number" [value]="capacity()"
+            (input)="capacity.set($any($event.target).value)" placeholder="Capacity">
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label visually-hidden" for="c-current">Current Pop.</label>
+          <input id="c-current" class="form-control" type="number" [value]="currentPopulation()"
+            (input)="currentPopulation.set($any($event.target).value)" placeholder="Current Population">
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+          <label class="form-label visually-hidden" for="c-status">Status</label>
+          <input id="c-status" class="form-control mb-2" type="text" [value]="status()"
+            (input)="status.set($any($event.target).value)" placeholder="Status">
+          <button type="submit" class="btn btn-primary">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-4">Evacuation Centers</h2>
+
+        <div class="list-group">
+          <div *ngFor="let center of centers" class="list-group-item">
+            <div class="row g-2 align-items-center">
+              <div class="col-12 col-md-3">
+                <input class="form-control" type="text" [value]="center.name" #nameInput>
+              </div>
+              <div class="col-12 col-md-2">
+                <input class="form-control" type="text" [value]="center.barangay" #barangayInput>
+              </div>
+              <div class="col-6 col-md-2">
+                <input class="form-control" type="number" [value]="center.capacity" #capacityInput>
+              </div>
+              <div class="col-6 col-md-2">
+                <input class="form-control" type="number" [value]="center.currentPopulation" #currentPopulationInput>
+              </div>
+              <div class="col-12 col-md-1">
+                <input class="form-control" type="text" [value]="center.status" #statusInput>
+              </div>
+              <div class="col-12 col-md-2 text-end">
+                <button type="button" class="btn btn-sm btn-outline-primary me-1"
+                  (click)="updateCenter(center.id, nameInput.value, barangayInput.value, capacityInput.valueAsNumber, currentPopulationInput.valueAsNumber, statusInput.value)">Update</button>
+                <button type="button" class="btn btn-sm btn-outline-danger"
+                  (click)="deleteCenter(center.id)">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
